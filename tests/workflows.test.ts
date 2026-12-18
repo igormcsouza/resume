@@ -12,21 +12,20 @@ describe("deploy-aws.yml", () => {
     expect(y()).toMatch(/branches:\s*\[\s*"?main"?\s*\]/);
     expect(y()).not.toMatch(/pull_request/);
   });
-  it("uses OIDC with the role from a repo variable", () => {
+  it("uses OIDC with the role from a production environment secret", () => {
     expect(y()).toMatch(/id-token:\s*write/);
-    expect(y()).toMatch(/aws-actions\/configure-aws-credentials@v\d/);
-    expect(y()).toContain("role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}");
+    expect(y()).toMatch(/aws-actions\/configure-aws-credentials@[0-9a-f]{40}/);
+    expect(y()).toContain("role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}");
   });
   it("never uses long-lived AWS keys", () => {
-    expect(y()).not.toMatch(/secrets\.AWS/i);
     expect(y()).not.toMatch(/AWS_(ACCESS_KEY_ID|SECRET_ACCESS_KEY)/);
   });
   it("never destroys anything", () => expect(y()).not.toMatch(/destroy/i));
-  it("skips cleanly when the role variable is unset", () => expect(y()).toMatch(/if:.*vars\.AWS_DEPLOY_ROLE_ARN/));
-  it("is serialised, gated by the production environment, and pins action versions", () => {
+  it("is serialised, gated by the production environment, and pins action versions to commit SHAs", () => {
     expect(y()).toMatch(/concurrency:/);
     expect(y()).toMatch(/environment:\s*production/);
     expect(y()).not.toMatch(/uses:\s*\S+@(main|master|latest)\b/);
+    expect(y()).toMatch(/uses:\s*\S+@[0-9a-f]{40}/);
   });
   it("only deploys when an infra app exists", () => expect(y()).toMatch(/hashFiles\('infra\/cdk\.json'\)/));
   it("passes explicit approval flags only for CI, with the right region", () => {
