@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 # OIDC only: no long-lived AWS keys. The role (trusted for this repo's main branch)
-# is created by hand in AWS and its ARN stored in the repo variable AWS_DEPLOY_ROLE_ARN.
+# is created by hand in AWS and its ARN stored in the production environment secret AWS_DEPLOY_ROLE_ARN.
 permissions:
   id-token: write
   contents: read
@@ -21,28 +21,26 @@ concurrency:
 
 jobs:
   deploy:
-    # Skipped (not failed) until the role variable is set.
-    if: vars.AWS_DEPLOY_ROLE_ARN != ''
     runs-on: ubuntu-latest
     environment: production
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Setup Node
         if: hashFiles('infra/cdk.json') != ''
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "20"
       - name: Setup Python
         if: hashFiles('infra/cdk.json') != ''
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - name: Configure AWS credentials
         if: hashFiles('infra/cdk.json') != ''
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           aws-region: sa-east-1
       - name: Install infra dependencies
         if: hashFiles('infra/cdk.json') != ''
@@ -50,8 +48,8 @@ jobs:
       - name: Deploy
         if: hashFiles('infra/cdk.json') != ''
         working-directory: infra
-        # Sign-in is Citadel's: ids come from repo variables (CITADEL_ISSUER, CITADEL_CLIENT_ID, CITADEL_DOMAIN, OWNER_SUB).
+        # Sign-in is Citadel's: ids come from production environment secrets (CITADEL_ISSUER, CITADEL_CLIENT_ID, CITADEL_DOMAIN, OWNER_SUB).
         run: >
           npx --yes aws-cdk@2 deploy --all --require-approval never
-          -c citadel_issuer=${{ vars.CITADEL_ISSUER }} -c citadel_client_id=${{ vars.CITADEL_CLIENT_ID }}
-          -c citadel_domain=${{ vars.CITADEL_DOMAIN }} -c owner_sub=${{ vars.OWNER_SUB }}
+          -c citadel_issuer=${{ secrets.CITADEL_ISSUER }} -c citadel_client_id=${{ secrets.CITADEL_CLIENT_ID }}
+          -c citadel_domain=${{ secrets.CITADEL_DOMAIN }} -c owner_sub=${{ secrets.OWNER_SUB }}
