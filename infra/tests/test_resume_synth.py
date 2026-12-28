@@ -105,6 +105,7 @@ def test_api_is_throttled(t):
 def test_budget_alarm_emails_the_owner(t):
     b = only(t, "AWS::Budgets::Budget")["Properties"]
     assert b["Budget"]["TimeUnit"] == "MONTHLY" and b["Budget"]["BudgetLimit"]["Amount"] <= 10
+    assert b["Budget"]["CostFilters"] == {"TagKeyValue": ["user:project$resume"]}
     assert any(s["SubscriptionType"] == "EMAIL" for n in b["NotificationsWithSubscribers"] for s in n["Subscribers"])
 
 

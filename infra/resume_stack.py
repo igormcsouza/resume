@@ -181,6 +181,8 @@ class ResumeStack(Stack):
             budget=budgets.CfnBudget.BudgetDataProperty(
                 budget_type="COST",
                 time_unit="MONTHLY",
+                # only this project: app.py tags every resource project=resume (an active cost allocation tag)
+                cost_filters={"TagKeyValue": ["user:project$resume"]},
                 budget_limit=budgets.CfnBudget.SpendProperty(amount=5, unit="USD"),
             ),
             notifications_with_subscribers=[
