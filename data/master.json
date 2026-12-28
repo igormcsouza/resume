@@ -827,6 +827,33 @@
       "notes": null
     },
     {
+      "id": "project-5",
+      "kind": "project",
+      "status": "live",
+      "visibility": "public",
+      "general": true,
+      "tags": [],
+      "roles": [],
+      "text": {
+        "en": "Open-source micro-harness that lets small local LLMs do real coding work with a tiny prompt: a single tool behind a command bus, context folding backed by SQLite, a kernel sandbox and verification gates. Published on PyPI; on a 34-exercise coding benchmark run twice, a 9B model went from 51.5% to 66.2% of runs passed (harness changes plus a larger context window).",
+        "pt": "Micro-harness open source que permite a pequenos LLMs locais fazer trabalho real de código com um prompt mínimo: uma única ferramenta por trás de um barramento de comandos, compactação de contexto com SQLite, sandbox no kernel e etapas de verificação. Publicado no PyPI; em um benchmark de 34 exercícios de código executado duas vezes, um modelo de 9B passou de 51,5% para 66,2% de execuções aprovadas (melhorias no harness somadas a uma janela de contexto maior)."
+      },
+      "parent": null,
+      "meta": {
+        "name": "Tether",
+        "stack": [
+          "Python",
+          "LLM Agents",
+          "Ollama",
+          "SQLite",
+          "MCP",
+          "bubblewrap"
+        ]
+      },
+      "order": 5,
+      "notes": null
+    },
+    {
       "id": "course-0",
       "kind": "course",
       "status": "live",
