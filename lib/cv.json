@@ -141,7 +141,7 @@
         },
         {
           "en": "Built the Flask backend and React frontend for a dashboard plugin integrated into QA program managed by Microsoft Products, showing QA metrics and forecasts, and helped deliver the forecasting model.",
-          "pt": "Construí o backend em Flask e o frontend em React de um plugin de dashboard integrado ao programa de QA gerenciado por productos da Microsoft, exibindo métricas de QA e previsões, e ajudei a entregar o modelo de previsão."
+          "pt": "Construí o backend em Flask e o frontend em React de um plugin de dashboard integrado ao programa de QA gerenciado por produtos da Microsoft, exibindo métricas de QA e previsões, e ajudei a entregar o modelo de previsão."
         },
         {
           "en": "Partnered with the team architect on key decisions, cutting synchronous call latency from 25s to 2s by parallelizing ML model calls with asyncio, and tackling Azure plugin-approval requirements in a team mostly composed of trainees.",
