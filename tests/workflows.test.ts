@@ -42,7 +42,7 @@ describe("ci.yml", () => {
   it("runs python and cdk checks only when those folders exist", () => {
     expect(y()).toMatch(/ruff/);
     expect(y()).toMatch(/pytest/);
-    expect(y()).toMatch(/cdk(@\d+)? synth/);
+    expect(y()).toMatch(/cdk(@(\d+|latest))? synth/);
     expect(y()).toMatch(/hashFiles\('mcp\/\*\*'\)/);
     expect(y()).toMatch(/hashFiles\('infra\/\*\*'\)/);
   });
