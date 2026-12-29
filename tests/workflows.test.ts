@@ -30,7 +30,7 @@ describe("deploy-aws.yml", () => {
   it("only deploys when an infra app exists", () => expect(y()).toMatch(/hashFiles\('infra\/cdk\.json'\)/));
   it("passes explicit approval flags only for CI, with the right region", () => {
     expect(y()).toContain("sa-east-1");
-    expect(y()).toMatch(/cdk(@\d+)? deploy --all/);
+    expect(y()).toMatch(/cdk(@(\d+|latest))? deploy --all/);
   });
 });
 
